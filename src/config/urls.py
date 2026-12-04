@@ -5,5 +5,4 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("apps.schedify.urls")),
     path("courses/", include("apps.courses.urls")),
-    path("todos/", include("apps.todos.urls")),
 ]

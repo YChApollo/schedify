@@ -4,7 +4,13 @@ set shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 default:
     just --list
 
-runserver port="8000":
+install-uv:
+    bash ./docker/scripts/install_uv.sh 0.11.2
+
+install-tailwind:
+    bash ./docker/scripts/install_tailwind.sh 4.3.5
+
+runserver port="8000": install-uv
     uv run python src/manage.py runserver {{ port }}
 
 startapp appname:
@@ -18,7 +24,7 @@ format-and-fix:
 debug-css:
     tailwind -i ./src/static/css/src/main.css -o ./src/static/css/dist/tailwind.styles.css --watch
 
-build-css:
+build-css: install_tailwind
     tailwind -i ./src/static/css/src/main.css -o ./src/static/css/dist/tailwind.styles.css --minify
 
 [linux]

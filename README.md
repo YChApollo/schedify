@@ -126,3 +126,4 @@
 
 - `Django`
 - `SQLite`
+- 錯誤響應：[`RFC 7087`](https://www.rfc-editor.org/rfc/rfc7807.html)
